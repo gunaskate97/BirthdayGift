@@ -1,64 +1,172 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🎬 CINEMATIC OTAKU MODE 🎬</title>
-<style>
-body{margin:0;font-family:'Segoe UI',sans-serif;background:black;color:white;overflow:hidden}
-.screen{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center}
-.hidden{display:none}
-.bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1606112219348-204d7d8b94ee') center/cover;filter:blur(6px) brightness(.4)}
-.dialog-box{background:rgba(0,0,0,.75);border:2px solid #ff66cc;border-radius:18px;padding:18px;max-width:80%;font-size:16px;box-shadow:0 0 30px #ff66cc}
-.name{font-weight:800;color:#ffeb3b;margin-bottom:6px}
-.btn{margin-top:14px;padding:12px 26px;border:none;border-radius:18px;font-weight:800;background:linear-gradient(135deg,#ffeb3b,#ff9800);cursor:pointer}
-.hero{width:180px;animation:idle 1.2s infinite}
-@keyframes idle{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
-.flash{animation:flash .8s}
-@keyframes flash{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
-.transform{animation:transform 1.2s forwards}
-@keyframes transform{0%{filter:brightness(1)}100%{filter:brightness(1.6) drop-shadow(0 0 40px magenta)}}
-.hp{width:70%;height:18px;background:#222;border-radius:14px;overflow:hidden;margin-top:12px}
-.hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#ff1744,#ff9100)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎌 Anime Birthday – Jeje 🎂</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      background:black;
+      color:white;
+      overflow:hidden;
+    }
+    .screen{
+      position:absolute;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+    }
+    .hidden{display:none}
+    .bg{
+      position:absolute;
+      inset:0;
+      background:url('https://images.unsplash.com/photo-1606112219348-204d7d8b94ee') center/cover;
+      filter:blur(6px) brightness(.4);
+      z-index:-1;
+    }
+    .hero{
+      width:180px;
+      animation:idle 1.2s infinite;
+    }
+    @keyframes idle{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+      100%{transform:translateY(0)}
+    }
+    .dialog{
+      background:rgba(0,0,0,.75);
+      border:2px solid #ff66cc;
+      border-radius:18px;
+      padding:18px;
+      max-width:85%;
+      box-shadow:0 0 30px #ff66cc;
+      margin-top:14px;
+    }
+    .name{font-weight:800;color:#ffeb3b;margin-bottom:6px}
+    .btn{
+      margin-top:14px;
+      padding:12px 26px;
+      border:none;
+      border-radius:18px;
+      font-weight:800;
+      background:linear-gradient(135deg,#ffeb3b,#ff9800);
+      cursor:pointer;
+    }
+    .hp{
+      width:70%;height:18px;background:#222;border-radius:14px;overflow:hidden;margin:10px auto;
+    }
+    .hp-fill{
+      height:100%;width:100%;
+      background:linear-gradient(90deg,#ff1744,#ff9100);
+      transition:width .3s;
+    }
+    .flash{
+      position:absolute;inset:0;background:white;animation:flash .8s;pointer-events:none
+    }
+    @keyframes flash{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+    .transform{
+      filter:brightness(1.6) drop-shadow(0 0 40px magenta);
+    }
+  </style>
 </head>
 <body>
 
 <audio id="bgm" loop preload="auto">
- <source src="https://cdn.pixabay.com/download/audio/2023/03/14/audio_1b7b3a6fa3.mp3" type="audio/mpeg">
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/14/audio_1b7b3a6fa3.mp3" type="audio/mpeg">
 </audio>
 <audio id="power" preload="auto">
- <source src="https://cdn.pixabay.com/download/audio/2022/10/11/audio_8c4b0b2d4b.mp3" type="audio/mpeg">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/11/audio_8c4b0b2d4b.mp3" type="audio/mpeg">
 </audio>
 
-<!-- CUTSCENE -->
+<!-- OPENING CUTSCENE -->
 <div class="screen" id="scene">
   <div class="bg"></div>
-  <img src="https://i.imgur.com/7yUVEZu.png" class="hero">
-  <div class="dialog-box">
+  <img src="https://i.imgur.com/7yUVEZu.png" class="hero" />
+  <div class="dialog">
     <div class="name">Jeje</div>
-    <div id="text">Hari ini... terasa berbeda.</div>
-    <button class="btn" onclick="nextLine()">▶</button>
+    <div id="story">Hari ini... terasa berbeda.</div>
+    <button class="btn" onclick="nextStory()">▶ Lanjut</button>
   </div>
 </div>
 
 <!-- BATTLE -->
 <div class="screen hidden" id="battle">
   <div class="bg"></div>
-  <img src="https://i.imgur.com/7yUVEZu.png" id="heroBattle" class="hero">
-  <h2>👿 Usia Bertambah</h2>
+  <img src="https://i.imgur.com/7yUVEZu.png" id="heroBattle" class="hero" />
+  <h2>👿 Boss: Usia Bertambah</h2>
   <div class="hp"><div class="hp-fill" id="hp"></div></div>
   <button class="btn" onclick="attack()">⚔️ SERANG</button>
 </div>
 
+<!-- ENDING -->
+<div class="screen hidden" id="ending">
+  <div class="bg"></div>
+  <h1>🎉 OMEDETOU JEJE! 🎉</h1>
+  <p>Kamu telah bangkit sebagai <b>PROTAGONIST</b> ✨</p>
+  <button class="btn" onclick="location.reload()">🔁 MAIN LAGI</button>
+</div>
+
 <script>
-const lines=["Hari ini... terasa berbeda.","Aku bisa merasakannya...","Ini bukan ulang tahun biasa." ,"Saatnya melangkah maju."];let idx=0,hp=100,transformed=false;
-function nextLine(){idx++;if(idx<lines.length){document.getElementById('text').innerText=lines[idx];}else{startBattle();}}
-function startBattle(){document.getElementById('scene').classList.add('hidden');document.getElementById('battle').classList.remove('hidden');document.getElementById('bgm').play().catch(()=>{});} 
-function attack(){hp-=15;if(hp<0)hp=0;document.getElementById('hp').style.width=hp+'%';if(hp<=50&&!transformed){transform();}if(hp===0)end();}
-function transform(){transformed=true;document.getElementById('power').play().catch(()=>{});const h=document.getElementById('heroBattle');h.classList.add('transform');flash();}
-function flash(){const f=document.createElement('div');f.className='flash';f.style.position='absolute';f.style.inset=0;f.style.background='white';document.body.appendChild(f);setTimeout(()=>f.remove(),800);} 
-function end(){alert('🎉 OMEDETOU JEJE!\nPROTAGONIST AWAKENED');}
+  const storyLines = [
+    'Hari ini... terasa berbeda.',
+    'Ada sesuatu yang bangkit dalam diriku.',
+    'Ini bukan ulang tahun biasa.',
+    'Saatnya menghadapi takdir.'
+  ];
+  let storyIndex = 0;
+  let hp = 100;
+  let transformed = false;
+
+  function nextStory(){
+    storyIndex++;
+    if(storyIndex < storyLines.length){
+      document.getElementById('story').innerText = storyLines[storyIndex];
+    } else {
+      startBattle();
+    }
+  }
+
+  function startBattle(){
+    document.getElementById('scene').classList.add('hidden');
+    document.getElementById('battle').classList.remove('hidden');
+    document.getElementById('bgm').play().catch(()=>{});
+  }
+
+  function attack(){
+    hp -= 15;
+    if(hp < 0) hp = 0;
+    document.getElementById('hp').style.width = hp + '%';
+
+    if(hp <= 50 && !transformed){
+      transform();
+    }
+
+    if(hp === 0){
+      endGame();
+    }
+  }
+
+  function transform(){
+    transformed = true;
+    document.getElementById('power').play().catch(()=>{});
+    document.getElementById('heroBattle').classList.add('transform');
+    const f = document.createElement('div');
+    f.className = 'flash';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),800);
+  }
+
+  function endGame(){
+    document.getElementById('battle').classList.add('hidden');
+    document.getElementById('ending').classList.remove('hidden');
+  }
 </script>
+
 </body>
 </html>
